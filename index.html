@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Interactive dashboard for planning and visualization of tourism data in Lommel - Sand, Glass, Nature">
+  <title>Lommel Tourism Dashboard - Planning & Data Visualization</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js for Data Visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">L</div>
+          <div class="logo-text">
+            <div class="logo-title">Lommel Tourism</div>
+            <div class="logo-subtitle">Data Dashboard</div>
+          </div>
+        </div>
+
+        <nav class="nav-pills">
+          <button class="nav-pill active" data-section="overview">Overview</button>
+          <button class="nav-pill" data-section="visitors">Visitors</button>
+          <button class="nav-pill" data-section="accommodation">Accommodation</button>
+          <button class="nav-pill" data-section="personas">Personas</button>
+          <button class="nav-pill" data-section="insights">Insights</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+
+      <!-- Hero Stats -->
+      <section class="section fade-in">
+        <div class="section-header">
+          <h1 class="section-title">Tourism in Lommel</h1>
+          <p class="section-description">
+            Interactive dashboard for planning and visualization of tourism data.
+            Discover trends, target audiences and opportunities for "Sand, Glass and Nature".
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card fade-in">
+            <div class="stat-label">Total Beds</div>
+            <div class="stat-value">11,363</div>
+            <div class="stat-change">
+              <span>↑</span> Stable supply
+            </div>
+          </div>
+
+          <div class="stat-card fade-in">
+            <div class="stat-label">Overnight Stays (2019)</div>
+            <div class="stat-value">1.03M</div>
+            <div class="stat-change">
+              <span>↑</span> +4.2% vs 2018
+            </div>
+          </div>
+
+          <div class="stat-card fade-in">
+            <div class="stat-label">Limburg Market Share</div>
+            <div class="stat-value">23%</div>
+            <div class="stat-change">
+              <span>↑</span> 1 in 5 overnight stays
+            </div>
+          </div>
+
+          <div class="stat-card fade-in">
+            <div class="stat-label">Main Asset</div>
+            <div class="stat-value text-gradient" style="font-size: 1.75rem;">Nature</div>
+            <div class="stat-change">
+              Sand, Glass & Peace
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visitor Trends Section -->
+      <section id="visitors-section" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Visitor Statistics</h2>
+          <p class="section-description">
+            Evolution of overnight stays and arrivals (2017-2021)
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">📊</div>
+            <h3 class="card-title">Overnight Stays Trend in Lommel</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="visitorsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accommodation Section -->
+      <section id="accommodation-section" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Accommodation Analysis</h2>
+          <p class="section-description">
+            Distribution of 11,363 beds across different categories
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🏕️</div>
+            <h3 class="card-title">Accommodation by Type</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="accommodationChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Target Personas Section -->
+      <section id="personas-section" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Target Personas</h2>
+          <p class="section-description">
+            The 7 lifestyles and priority target groups for Lommel
+          </p>
+        </div>
+
+        <div class="persona-grid">
+          <div class="persona-card" data-persona="adventure">
+            <div class="persona-avatar">🏃</div>
+            <h3 class="persona-name">Adventure Seekers</h3>
+            <p class="persona-description">
+              Looking for active outdoor activities, water sports, hiking and cycling in nature.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Active</span>
+              <span class="tag">Outdoor</span>
+              <span class="tag">Groups</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="insight">
+            <div class="persona-avatar">🎨</div>
+            <h3 class="persona-name">Insight Seekers</h3>
+            <p class="persona-description">
+              Interested in culture, glass art, history and educational experiences.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Culture</span>
+              <span class="tag">Educational</span>
+              <span class="tag">Reflection</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="harmony">
+            <div class="persona-avatar">🌿</div>
+            <h3 class="persona-name">Harmony Seekers</h3>
+            <p class="persona-description">
+              Seeking peace, nature experiences, wellness and relaxation in a green environment.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Peace</span>
+              <span class="tag">Nature</span>
+              <span class="tag">Wellness</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="family">
+            <div class="persona-avatar">👨‍👩‍👧‍👦</div>
+            <h3 class="persona-name">Families</h3>
+            <p class="persona-description">
+              Families looking for child-friendly activities, playgrounds and vacation parks.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Family</span>
+              <span class="tag">Children</span>
+              <span class="tag">Safe</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="social">
+            <div class="persona-avatar">🎉</div>
+            <h3 class="persona-name">Social Enjoyers</h3>
+            <p class="persona-description">
+              Groups of friends enjoying hospitality, events and socializing together.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Social</span>
+              <span class="tag">Hospitality</span>
+              <span class="tag">Events</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="students">
+            <div class="persona-avatar">🎓</div>
+            <h3 class="persona-name">Students</h3>
+            <p class="persona-description">
+              Young visitors (18-30) looking for affordable activities and adventure.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Budget</span>
+              <span class="tag">Active</span>
+              <span class="tag">Transport</span>
+            </div>
+          </div>
+
+          <div class="persona-card" data-persona="comfort">
+            <div class="persona-avatar">⭐</div>
+            <h3 class="persona-name">Comfort Seekers</h3>
+            <p class="persona-description">
+              Premium travelers who value luxury accommodations and high-quality service.
+            </p>
+            <div class="persona-tags">
+              <span class="tag">Premium</span>
+              <span class="tag">Service</span>
+              <span class="tag">Quality</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Insights Section -->
+      <section id="insights-section" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Student Research Insights</h2>
+          <p class="section-description">
+            Results from workshop with 15 UA students about their preferences
+          </p>
+        </div>
+
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--spacing-md);">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🚴</div>
+              <h3 class="card-title">Popular Activities</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="activitiesChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🚗</div>
+              <h3 class="card-title">Transport Preferences</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="transportChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-md">
+          <div class="card-header">
+            <div class="card-icon">💡</div>
+            <h3 class="card-title">Key Findings</h3>
+          </div>
+          <div class="card-body">
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md);">
+              <div>
+                <h4 style="color: var(--primary-gold); margin-bottom: var(--spacing-xs);">Individual vs Group</h4>
+                <p style="margin: 0;">Different activity preferences: individual visitors choose self-discovery, groups
+                  prefer structured experiences.</p>
+              </div>
+              <div>
+                <h4 style="color: var(--secondary-teal); margin-bottom: var(--spacing-xs);">Transport Challenge</h4>
+                <p style="margin: 0;">Accessibility is an issue - students prefer car (budget permitting), but train
+                  service needs improvement.</p>
+              </div>
+              <div>
+                <h4 style="color: var(--accent-coral); margin-bottom: var(--spacing-xs);">Adventure Focus</h4>
+                <p style="margin: 0;">Waterski, kayaking and hiking are top activities. Students are primarily adventure
+                  seekers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SWOT Analysis Section -->
+      <section id="swot-section" class="section">
+        <div class="section-header">
+          <h2 class="section-title">SWOT Analysis</h2>
+          <p class="section-description">
+            Strategic position of tourism in Lommel
+          </p>
+        </div>
+
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+          <div class="card" style="border-left: 4px solid var(--accent-green);">
+            <div class="card-header">
+              <div class="card-icon" style="background: var(--accent-green);">💪</div>
+              <h3 class="card-title">Strengths</h3>
+            </div>
+            <div class="card-body">
+              <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-green);">✓</span>
+                  Unique nature: Sand, Glass, Peace
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-green);">✓</span>
+                  Large accommodation capacity (11,363 beds)
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-green);">✓</span>
+                  Strong brand identity "Pure Energy"
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-green);">✓</span>
+                  Bosland partnership
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--accent-coral);">
+            <div class="card-header">
+              <div class="card-icon" style="background: var(--accent-coral);">⚠️</div>
+              <h3 class="card-title">Weaknesses</h3>
+            </div>
+            <div class="card-body">
+              <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-coral);">−</span>
+                  Limited awareness among youth
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-coral);">−</span>
+                  Public transport accessibility
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-coral);">−</span>
+                  Fragmented visitor experience
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-coral);">−</span>
+                  City center undervisited
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--primary-gold);">
+            <div class="card-header">
+              <div class="card-icon" style="background: var(--primary-gold);">🎯</div>
+              <h3 class="card-title">Opportunities</h3>
+            </div>
+            <div class="card-body">
+              <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--primary-gold);">+</span>
+                  Develop student market
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--primary-gold);">+</span>
+                  Expand adventure activities
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--primary-gold);">+</span>
+                  Strengthen glass art as USP
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--primary-gold);">+</span>
+                  Pioneer sustainable tourism
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--accent-purple);">
+            <div class="card-header">
+              <div class="card-icon" style="background: var(--accent-purple);">🛡️</div>
+              <h3 class="card-title">Threats</h3>
+            </div>
+            <div class="card-body">
+              <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-purple);">!</span>
+                  Competition from other regions
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-purple);">!</span>
+                  Nature overcrowding (capacity limits)
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-purple);">!</span>
+                  Ad-hoc development without vision
+                </li>
+                <li style="margin-bottom: var(--spacing-xs); padding-left: 1.5rem; position: relative;">
+                  <span style="position: absolute; left: 0; color: var(--accent-purple);">!</span>
+                  Climate change impact
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
